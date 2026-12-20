@@ -22,46 +22,45 @@ document.querySelectorAll('[data-external]').forEach((link) => {
   }
 });
 
-const flavorTrack = document.getElementById('flavor-track');
-if (flavorTrack) {
-  const flavorSlides = Array.from(flavorTrack.querySelectorAll('.flavor-slide'));
-  const dots = document.getElementById('flavor-dots');
-  const previous = document.querySelector('.carousel-prev');
-  const next = document.querySelector('.carousel-next');
-  let activeSlide = 0;
+const flavorTabs = document.querySelectorAll('[data-flavor-tabs]');
+flavorTabs.forEach((tabGroup) => {
+  const tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
 
-  const goToSlide = (index) => {
-    activeSlide = (index + flavorSlides.length) % flavorSlides.length;
-    flavorTrack.scrollTo({left: activeSlide * flavorTrack.clientWidth, behavior: 'smooth'});
-    Array.from(dots.children).forEach((dot, dotIndex) => {
-      dot.setAttribute('aria-current', String(dotIndex === activeSlide));
+  const activateTab = (index, moveFocus = false) => {
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[tabIndex].hidden = !selected;
     });
+    if (moveFocus) tabs[index].focus();
   };
 
-  flavorSlides.forEach((slide, index) => {
-    const dot = document.createElement('button');
-    dot.className = 'carousel-dot';
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `顯示第 ${index + 1} 種風味`);
-    dot.setAttribute('aria-current', String(index === 0));
-    dot.addEventListener('click', () => goToSlide(index));
-    dots.append(dot);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(index));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activateTab(nextIndex, true);
+    });
   });
 
-  previous.addEventListener('click', () => goToSlide(activeSlide - 1));
-  next.addEventListener('click', () => goToSlide(activeSlide + 1));
-  flavorTrack.addEventListener('scroll', () => {
-    window.requestAnimationFrame(() => {
-      const width = flavorTrack.clientWidth || 1;
-      const index = Math.max(0, Math.min(flavorSlides.length - 1, Math.round(flavorTrack.scrollLeft / width)));
-      if (index === activeSlide) return;
-      activeSlide = index;
-      Array.from(dots.children).forEach((dot, dotIndex) => {
-        dot.setAttribute('aria-current', String(dotIndex === activeSlide));
-      });
+  tabGroup.querySelectorAll('.flavor-thumbnail').forEach((thumbnail) => {
+    thumbnail.addEventListener('click', () => {
+      const panel = thumbnail.closest('[role="tabpanel"]');
+      const mainImage = panel.querySelector('.flavor-image');
+      panel.querySelectorAll('.flavor-thumbnail').forEach((item) => item.setAttribute('aria-current', String(item === thumbnail)));
+      mainImage.src = thumbnail.dataset.image;
+      mainImage.alt = thumbnail.dataset.alt;
     });
-  }, {passive: true});
-}
+  });
+});
 
 const form = document.getElementById('booking-form');
 if (form) {
