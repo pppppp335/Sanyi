@@ -5,8 +5,6 @@ const cartCount = document.getElementById('cart-count');
 const cartItems = document.getElementById('cart-items');
 const cartTotal = document.getElementById('cart-total');
 const result = document.getElementById('order-result');
-const copyButton = document.getElementById('copy-order-summary');
-let purchaseSummary = '';
 
 const money = (amount) => `NT$ ${amount.toLocaleString('zh-TW')}`;
 const setCardQuantity = (card, value) => {
@@ -39,8 +37,6 @@ productCards.forEach((card) => {
     quantities.set(id, Math.min(99, (quantities.get(id) || 0) + amount));
     renderCart();
     result.textContent = `已將「${card.dataset.name}」加入購物車。`;
-    purchaseSummary = '';
-    copyButton.disabled = true;
   });
 });
 
@@ -89,8 +85,6 @@ const renderCart = () => {
 const updateQuantity = (id, value) => {
   quantities.set(id, Math.max(0, Math.min(99, value)));
   renderCart();
-  purchaseSummary = '';
-  copyButton.disabled = true;
   result.textContent = '';
 };
 
@@ -98,31 +92,9 @@ document.getElementById('make-order-summary').addEventListener('click', () => {
   const selected = productCards.filter((card) => (quantities.get(card.dataset.productId) || 0) > 0);
   if (!selected.length) {
     result.textContent = '購物車目前沒有商品，請先加入至少一項商品。';
-    copyButton.disabled = true;
-    purchaseSummary = '';
     return;
   }
   const buyer = document.getElementById('buyer-name').value.trim();
   const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
-  purchaseSummary = [
-    '山里・擂茶｜購買資訊',
-    `稱呼：${buyer || '未填'}`,
-    ...selected.map((card) => `${card.dataset.name} × ${quantities.get(card.dataset.productId)}｜${money(Number(card.dataset.price) * quantities.get(card.dataset.productId))}`),
-    `商品小計：${money(total)}`
-  ].join('\n');
-  result.textContent = purchaseSummary;
-  copyButton.disabled = false;
-});
-
-copyButton.addEventListener('click', async () => {
-  if (!purchaseSummary) {
-    result.textContent = '請先加入商品並產生購買資訊。';
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(purchaseSummary);
-    result.textContent = `${purchaseSummary}\n\n已複製摘要。`;
-  } catch (error) {
-    result.textContent = `${purchaseSummary}\n\n瀏覽器未允許自動複製，請選取資訊手動複製。`;
-  }
+  result.textContent = `已完成結帳確認${buyer ? `，${buyer}` : ''}。共 ${selected.length} 項商品，商品小計 ${money(total)}。`;
 });
