@@ -1,4 +1,4 @@
-/* 外部連結集中管理；空值會保留站內導覽並標記為不可用。 */
+/* 外部連結集中管理；空值會移除 href 並標記為不可用。 */
 const EXTERNAL_LINKS = {
   map: 'https://www.google.com/maps/search/?api=1&query=%E5%8B%9D%E8%88%88%E8%BB%8A%E7%AB%99',
   shiliufen: 'https://16hakka.bss.design/',
@@ -21,7 +21,6 @@ document.querySelectorAll('[data-external]').forEach((link) => {
   } else {
     link.removeAttribute('href');
     link.setAttribute('aria-disabled', 'true');
-    link.tabIndex = 0;
     link.title = '正式連結待委託方提供';
     link.addEventListener('click', (event) => event.preventDefault());
   }
@@ -57,6 +56,10 @@ const result = document.getElementById('form-result');
 const copyButton = document.getElementById('copy-summary');
 let summaryText = '';
 
+const bookingDate = form.elements.date;
+const today = new Date();
+bookingDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
@@ -67,6 +70,7 @@ form.addEventListener('submit', (event) => {
   const missing = [];
   if (!name) missing.push('稱呼');
   if (!date) missing.push('體驗日期');
+  else if (date < bookingDate.min) missing.push('今天或之後的體驗日期');
   if (!guests) missing.push('參加人數');
   if (!time) missing.push('想選的時段');
   if (missing.length) {

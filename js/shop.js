@@ -1,0 +1,130 @@
+const productCards = Array.from(document.querySelectorAll('.shop-product'));
+const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+const quantities = new Map(productCards.map((card) => [card.dataset.productId, 0]));
+const cartCount = document.getElementById('cart-count');
+const cartItems = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const result = document.getElementById('order-result');
+const copyButton = document.getElementById('copy-order-summary');
+let purchaseSummary = '';
+
+const money = (amount) => `NT$ ${amount.toLocaleString('zh-TW')}`;
+const getCard = (id) => productCards.find((card) => card.dataset.productId === id);
+const setCardQuantity = (card, value) => {
+  const quantity = Math.max(1, Math.min(99, value));
+  card.querySelector('[data-qty-value]').textContent = String(quantity);
+};
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    productCards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+  });
+});
+
+productCards.forEach((card) => {
+  card.querySelectorAll('[data-qty]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const current = Number(card.querySelector('[data-qty-value]').textContent) || 1;
+      setCardQuantity(card, current + (button.dataset.qty === 'plus' ? 1 : -1));
+    });
+  });
+  card.querySelector('.add-to-cart').addEventListener('click', () => {
+    const id = card.dataset.productId;
+    const amount = Number(card.querySelector('[data-qty-value]').textContent) || 1;
+    quantities.set(id, Math.min(99, (quantities.get(id) || 0) + amount));
+    renderCart();
+    result.textContent = `已將「${card.dataset.name}」加入購物車。`;
+    purchaseSummary = '';
+    copyButton.disabled = true;
+  });
+});
+
+const renderCart = () => {
+  const selected = productCards.filter((card) => (quantities.get(card.dataset.productId) || 0) > 0);
+  const count = selected.reduce((sum, card) => sum + quantities.get(card.dataset.productId), 0);
+  const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
+  cartCount.textContent = String(count);
+  cartTotal.textContent = money(total);
+  if (!selected.length) {
+    cartItems.innerHTML = '<p class="cart-empty">購物車目前是空的，先挑一份喜歡的擂茶吧。</p>';
+    return;
+  }
+  cartItems.replaceChildren(...selected.map((card) => {
+    const id = card.dataset.productId;
+    const quantity = quantities.get(id);
+    const row = document.createElement('article');
+    row.className = 'cart-item';
+    const info = document.createElement('div');
+    const name = document.createElement('h3');
+    name.textContent = card.dataset.name;
+    const price = document.createElement('p');
+    price.textContent = `${money(Number(card.dataset.price))}／件`;
+    info.append(name, price);
+    const controls = document.createElement('div');
+    controls.className = 'cart-item-controls';
+    const minus = document.createElement('button');
+    minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', `減少${card.dataset.name}數量`);
+    const amount = document.createElement('span'); amount.textContent = String(quantity);
+    const plus = document.createElement('button');
+    plus.type = 'button'; plus.textContent = '＋'; plus.setAttribute('aria-label', `增加${card.dataset.name}數量`);
+    const remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'remove-item'; remove.textContent = '移除'; remove.setAttribute('aria-label', `移除${card.dataset.name}`);
+    minus.addEventListener('click', () => updateQuantity(id, quantity - 1));
+    plus.addEventListener('click', () => updateQuantity(id, quantity + 1));
+    remove.addEventListener('click', () => updateQuantity(id, 0));
+    controls.append(minus, amount, plus, remove);
+    const subtotal = document.createElement('strong');
+    subtotal.className = 'cart-line-total';
+    subtotal.textContent = money(Number(card.dataset.price) * quantity);
+    row.append(info, controls, subtotal);
+    return row;
+  }));
+};
+
+const updateQuantity = (id, value) => {
+  quantities.set(id, Math.max(0, Math.min(99, value)));
+  renderCart();
+  purchaseSummary = '';
+  copyButton.disabled = true;
+  result.textContent = '';
+};
+
+document.getElementById('make-order-summary').addEventListener('click', () => {
+  const selected = productCards.filter((card) => (quantities.get(card.dataset.productId) || 0) > 0);
+  if (!selected.length) {
+    result.textContent = '購物車目前沒有商品，請先加入至少一項商品。';
+    copyButton.disabled = true;
+    purchaseSummary = '';
+    return;
+  }
+  const buyer = document.getElementById('buyer-name').value.trim();
+  const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
+  purchaseSummary = [
+    '山里・擂茶｜購買摘要（前端原型，非訂單）',
+    `稱呼：${buyer || '未填'}`,
+    ...selected.map((card) => `${card.dataset.name} × ${quantities.get(card.dataset.productId)}｜${money(Number(card.dataset.price) * quantities.get(card.dataset.productId))}`),
+    `提案小計：${money(total)}`,
+    '此摘要僅在本機產生，不含付款、庫存保留或正式訂單。'
+  ].join('\n');
+  result.textContent = purchaseSummary;
+  copyButton.disabled = false;
+});
+
+copyButton.addEventListener('click', async () => {
+  if (!purchaseSummary) {
+    result.textContent = '請先加入商品並產生購買摘要。';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(purchaseSummary);
+    result.textContent = `${purchaseSummary}\n\n已複製摘要。`;
+  } catch (error) {
+    result.textContent = `${purchaseSummary}\n\n瀏覽器未允許自動複製，請選取摘要手動複製。`;
+  }
+});

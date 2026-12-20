@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e5">
+  <meta name="description" content="山里・擂茶日常擂茶包與分享禮選購原型。">
+  <title>選購山里好味｜山里・擂茶</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/shop.js" defer></script>
+</head>
+<body class="shop-page">
+  <a class="skip-link" href="#shop-main">跳至商品</a>
+  <header class="site-header">
+    <div class="container shop-header">
+      <a class="brand" href="index.html" aria-label="返回山里・擂茶首頁">
+        <!-- Logo 替換預留：可在此放入 SVG 或透明 PNG；請保留可讀品牌名稱。 -->
+        <span class="brand-mark" aria-hidden="true">山</span><span class="brand-name">山里<span>・</span>擂茶</span>
+      </a>
+      <a class="back-home" href="index.html">← 返回山里・擂茶首頁</a>
+      <a class="cart-indicator" href="#cart" aria-label="前往購物車">購物車 <span id="cart-count" aria-live="polite">0</span></a>
+    </div>
+  </header>
+  <main id="shop-main">
+    <section class="shop-hero"><div class="container"><p class="eyebrow">A LITTLE TASTE FROM THE HILLS</p><h1>把山里的香氣，<span>帶回家。</span></h1><p>選一份日常擂茶，或把分享禮帶給想一起喝茶的人。</p><p class="shop-prototype-label">前端購物車原型・價格為提案示意</p></div></section>
+    <section class="section shop-products"><div class="container">
+      <div class="shop-toolbar"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>慢慢挑一份喜歡的</h2></div><div class="category-filters" role="group" aria-label="商品分類"><button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">全部</button><button type="button" class="filter-button" data-filter="daily" aria-pressed="false">日常隨手包</button><button type="button" class="filter-button" data-filter="gift" aria-pressed="false">禮盒</button></div></div>
+      <div class="shop-grid" id="product-list">
+        <article class="shop-product" data-category="gift" data-product-id="gift" data-name="山里分享禮" data-price="680"><div class="shop-product-art gift-art" aria-hidden="true"><span>山里<br>分享禮</span></div><div class="shop-product-info"><p class="eyebrow">SHARE A GOOD MOMENT</p><h3>山里分享禮</h3><p class="product-description">提案尺寸 24 × 18 × 8 cm，附紙提袋，方便帶著山城風味去拜訪親友。內容配置待確認。</p><p class="product-price">NT$ 680 <small>提案價</small></p><div class="product-buy-row"><div class="quantity-control" aria-label="山里分享禮數量"><button type="button" data-qty="minus" aria-label="山里分享禮數量減一">−</button><output data-qty-value>1</output><button type="button" data-qty="plus" aria-label="山里分享禮數量加一">＋</button></div><button class="button add-to-cart" type="button">加入購物車</button></div></div></article>
+        <article class="shop-product" data-category="daily" data-product-id="original" data-name="日常擂茶包－無糖原味" data-price="180"><div class="shop-product-art original-art" aria-hidden="true"><span>日常<br>擂茶包</span></div><div class="shop-product-info"><p class="eyebrow">DAILY / UNSWEETENED</p><h3>日常擂茶包－無糖原味</h3><p class="product-description">免用擂缽，熱水或鮮奶沖泡即可。茶葉、芝麻、花生與穀物香氣，留給日常剛好的濃淡。</p><p class="allergen">過敏原提醒：含花生、芝麻等堅果類食材；實際成分及標示待確認。</p><p class="product-price">NT$ 180 <small>提案價</small></p><div class="product-buy-row"><div class="quantity-control" aria-label="無糖原味擂茶包數量"><button type="button" data-qty="minus" aria-label="無糖原味擂茶包數量減一">−</button><output data-qty-value>1</output><button type="button" data-qty="plus" aria-label="無糖原味擂茶包數量加一">＋</button></div><button class="button add-to-cart" type="button">加入購物車</button></div></div></article>
+        <article class="shop-product" data-category="daily" data-product-id="date-berry" data-name="日常擂茶包－微甜紅棗枸杞" data-price="200"><div class="shop-product-art sweet-pack-art" aria-hidden="true"><span>紅棗<br>枸杞</span></div><div class="shop-product-info"><p class="eyebrow">DAILY / GENTLY SWEET</p><h3>日常擂茶包－微甜紅棗枸杞</h3><p class="product-description">免用擂缽，熱水或鮮奶沖泡即可。紅棗枸杞帶出溫柔甜香，適合午後慢慢喝。</p><p class="allergen">過敏原提醒：含花生、芝麻等堅果類食材；實際成分及標示待確認。</p><p class="product-price">NT$ 200 <small>提案價</small></p><div class="product-buy-row"><div class="quantity-control" aria-label="微甜紅棗枸杞擂茶包數量"><button type="button" data-qty="minus" aria-label="微甜紅棗枸杞擂茶包數量減一">−</button><output data-qty-value>1</output><button type="button" data-qty="plus" aria-label="微甜紅棗枸杞擂茶包數量加一">＋</button></div><button class="button add-to-cart" type="button">加入購物車</button></div></div></article>
+      </div>
+    </div></section>
+    <section class="section cart-section" id="cart" aria-labelledby="cart-title"><div class="container cart-layout"><div><p class="eyebrow">YOUR LITTLE BASKET</p><h2 id="cart-title">購物車試算</h2><p>調整數量、查看提案小計，再產生一份本機購買摘要。</p><div id="cart-items" class="cart-items"><p class="cart-empty">購物車目前是空的，先挑一份喜歡的擂茶吧。</p></div></div><aside class="cart-summary"><h3>摘要試算</h3><div class="cart-total-row"><span>商品小計</span><strong id="cart-total">NT$ 0</strong></div><p class="cart-hint">運費、優惠與實際售價尚未設定；此試算不代表正式報價。</p><label class="buyer-label">摘要稱呼（選填）<input id="buyer-name" maxlength="30" placeholder="怎麼稱呼你？"></label><button class="button button-full" id="make-order-summary" type="button">產生購買摘要</button><button class="button button-full button-outline" id="copy-order-summary" type="button" disabled>複製摘要</button><p class="order-result" id="order-result" role="status" aria-live="polite"></p></aside></div></section>
+    <section class="prototype-disclaimer"><div class="container"><p><strong>原型說明：</strong>本頁為前端購物車原型，不含真實金流、庫存扣減與後端訂單；正式結帳與包裝 QR Code 回購列為二期規劃。</p></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">山</span><span class="brand-name">山里<span>・</span>擂茶</span></a><p>本專案為 AI 模擬委託情境。</p><a class="text-link" href="index.html#sources">首頁資料來源與聲明</a></div><div class="container footer-bottom"><span>© 2026 山里・擂茶（AI 模擬委託提案）</span><a href="index.html#sources">資料來源與聲明</a></div></footer>
+</body>
+</html>
