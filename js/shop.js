@@ -9,7 +9,6 @@ const copyButton = document.getElementById('copy-order-summary');
 let purchaseSummary = '';
 
 const money = (amount) => `NT$ ${amount.toLocaleString('zh-TW')}`;
-const getCard = (id) => productCards.find((card) => card.dataset.productId === id);
 const setCardQuantity = (card, value) => {
   const quantity = Math.max(1, Math.min(99, value));
   card.querySelector('[data-qty-value]').textContent = String(quantity);
@@ -106,11 +105,10 @@ document.getElementById('make-order-summary').addEventListener('click', () => {
   const buyer = document.getElementById('buyer-name').value.trim();
   const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
   purchaseSummary = [
-    '山里・擂茶｜購買摘要（前端原型，非訂單）',
+    '山里・擂茶｜購買資訊',
     `稱呼：${buyer || '未填'}`,
     ...selected.map((card) => `${card.dataset.name} × ${quantities.get(card.dataset.productId)}｜${money(Number(card.dataset.price) * quantities.get(card.dataset.productId))}`),
-    `提案小計：${money(total)}`,
-    '此摘要僅在本機產生，不含付款、庫存保留或正式訂單。'
+    `商品小計：${money(total)}`
   ].join('\n');
   result.textContent = purchaseSummary;
   copyButton.disabled = false;
@@ -118,13 +116,13 @@ document.getElementById('make-order-summary').addEventListener('click', () => {
 
 copyButton.addEventListener('click', async () => {
   if (!purchaseSummary) {
-    result.textContent = '請先加入商品並產生購買摘要。';
+    result.textContent = '請先加入商品並產生購買資訊。';
     return;
   }
   try {
     await navigator.clipboard.writeText(purchaseSummary);
     result.textContent = `${purchaseSummary}\n\n已複製摘要。`;
   } catch (error) {
-    result.textContent = `${purchaseSummary}\n\n瀏覽器未允許自動複製，請選取摘要手動複製。`;
+    result.textContent = `${purchaseSummary}\n\n瀏覽器未允許自動複製，請選取資訊手動複製。`;
   }
 });
