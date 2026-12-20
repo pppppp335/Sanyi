@@ -99,6 +99,26 @@ h1 span,h2 span{color:var(--green)}
 .travel-strip h3{margin:0 0 6px;font-family:var(--serif);font-size:18px}
 .travel-strip p{margin:0;color:#e0dfd4;font-size:13px}
 .travel-strip .text-link{color:#f1d391;border-color:#b99d5e}
+.store-heading{margin-bottom:24px}
+.store-heading h2{margin:0 0 8px;font-family:var(--serif);font-size:clamp(28px,3.5vw,38px)}
+.store-heading>p:last-child{margin:0;color:var(--muted);font-size:13px}
+.store-layout{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:24px;align-items:start;min-width:0}
+.store-info-card{padding:26px;background:#eee9db;border:1px solid var(--line);min-width:0}
+.store-info-card>.eyebrow{margin-bottom:18px}
+.store-facts{margin:0}
+.store-facts>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #d4cebd;overflow-wrap:anywhere}
+.store-facts dt{color:var(--green-dark);font-size:12px;font-weight:700}
+.store-facts dd{margin:0;color:#5f6055;font-size:13px}
+.store-facts dd small{color:var(--muted);font-size:11px}
+.store-facts dd strong{color:var(--green-dark)}
+.store-map-link{margin-top:18px}
+.nearby-section{min-width:0}
+.nearby-section h3{margin:0 0 14px;font-family:var(--serif);font-size:22px}
+.nearby-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.nearby-card{display:block;min-width:0;background:#eee9db;border:1px solid var(--line);overflow:hidden}
+.nearby-card img{display:block;width:100%;height:150px;object-fit:cover;background:#d9d0b8}
+.nearby-card span{display:block;padding:10px 12px;color:var(--green-dark);font-size:12px;font-weight:700;line-height:1.5}
+.nearby-card:hover span{color:var(--rust)}
 .booking-form{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:25px;margin-top:50px;padding:34px;background:#ebe5d7}
 .booking-form h3{margin:0 0 8px;font-family:var(--serif);font-size:24px}
 .booking-form>div:first-child>p:last-child{color:var(--muted);font-size:13px}
@@ -158,9 +178,6 @@ h1 span,h2 span{color:var(--green)}
 .shop-products{padding-bottom:76px}
 .shop-toolbar{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
 .shop-toolbar h2,.cart-layout h2{margin:0;font-family:var(--serif);font-size:32px}
-.category-filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter-button{padding:9px 14px;border:1px solid #c8c8b8;background:transparent;color:var(--ink);cursor:pointer}
-.filter-button.is-active{border-color:var(--green);background:var(--green);color:#fff}
 .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .shop-product{display:flex;min-width:0;flex-direction:column;background:#fffdf8;border:1px solid #e2dece}
 .shop-product[hidden]{display:none}
@@ -212,6 +229,6 @@ h1 span,h2 span{color:var(--green)}
 .checkout-dialog :focus-visible{outline:3px solid #bd713f;outline-offset:4px;border-radius:3px}
 
 @media (max-width:1050px){.main-nav{gap:12px}.main-nav a{font-size:11px}.header-inner{gap:12px}.header-actions .button-small{padding-inline:9px}.brand-name{font-size:18px}.story-grid{grid-template-columns:.5fr 1.5fr .65fr;gap:28px}}
-@media (max-width:820px){.main-nav,.header-actions{display:none}.mobile-nav{display:block}.hero{padding-top:60px}.hero-grid{gap:24px}.story-grid{grid-template-columns:1fr 2fr}.story-note{grid-column:2}.visit-layout{grid-template-columns:minmax(0,1fr);gap:28px}.booking-form{grid-template-columns:1fr}.sources-inner{gap:30px}.shop-grid{grid-template-columns:repeat(2,1fr)}.cart-layout{gap:24px}}
+@media (max-width:820px){.main-nav,.header-actions{display:none}.mobile-nav{display:block}.hero{padding-top:60px}.hero-grid{gap:24px}.story-grid{grid-template-columns:1fr 2fr}.story-note{grid-column:2}.visit-layout{grid-template-columns:minmax(0,1fr);gap:28px}.store-layout{grid-template-columns:minmax(0,1fr);gap:20px}.nearby-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.booking-form{grid-template-columns:1fr}.sources-inner{gap:30px}.shop-grid{grid-template-columns:repeat(2,1fr)}.cart-layout{gap:24px}}
 @media (max-width:600px){html{scroll-padding-top:72px}.container{width:calc(100% - 36px)}.header-inner{min-height:68px}.brand-mark{width:34px;height:34px}.brand-name{font-size:17px}.mobile-nav nav{max-width:calc(100vw - 36px)}.hero{padding:48px 0 42px}.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.hero-copy{max-width:520px}.hero h1{font-size:44px}.hero-intro{font-size:14px}.hero-art{min-height:220px}.hero-art img{max-height:250px}.hero-ribbon{gap:9px 12px;margin-top:22px;font-size:11px}.section{padding:72px 0}.story-grid{grid-template-columns:minmax(0,1fr);gap:18px}.section-label{margin-bottom:5px}.story-content h2,.section-heading h2{font-size:34px}.story-note{grid-column:auto;max-width:280px;justify-self:center}.section-heading{margin-bottom:28px}.flavor-tab-list{gap:8px;margin-bottom:14px}.flavor-tab{flex:1;min-width:0;padding:9px 8px}.flavor-panel{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}.flavor-image{aspect-ratio:1.5;max-height:260px}.flavor-panel h3{font-size:21px}.travel-section{padding-bottom:46px}.travel-strip{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:20px 16px}.travel-strip p{font-size:12px}.travel-strip h2{font-size:20px}.booking-form{gap:10px;padding:22px 16px}.form-fields{grid-template-columns:minmax(0,1fr)}.form-actions .button{flex:1 1 140px}.recipe-grid{grid-template-columns:minmax(0,1fr);gap:10px}.recipe-grid article{min-height:0;padding:20px}.sources{padding:60px 0}.sources-inner{grid-template-columns:minmax(0,1fr);gap:14px}.sources h2{font-size:28px}.source-links{grid-template-columns:minmax(0,1fr)}.shop-header{min-height:68px;flex-wrap:wrap;gap:10px}.shop-header .brand-name{font-size:15px}.back-home{font-size:11px}.cart-indicator{padding:6px 9px;font-size:11px}.shop-hero{padding:42px 0}.shop-hero h1{font-size:38px}.shop-toolbar{align-items:flex-start;flex-direction:column}.shop-toolbar h2,.cart-layout h2{font-size:28px}.shop-grid{grid-template-columns:minmax(0,1fr)}.shop-product-art{min-height:0}.shop-product-info{padding:18px}.cart-section{padding-top:58px}.cart-layout{grid-template-columns:minmax(0,1fr)}.cart-item{grid-template-columns:minmax(0,1fr) auto;gap:10px}.cart-item-controls{grid-column:1;grid-row:2;justify-self:start}.cart-line-total{grid-column:2;grid-row:1 / span 2}.cart-summary{padding:20px}.checkout-dialog-content{padding:22px 18px}.checkout-detail{gap:10px}.booking-facts div{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}}
-@media (max-width:390px){.container{width:calc(100% - 30px)}.hero h1{font-size:40px}.booking-facts div{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}}
+@media (max-width:390px){.container{width:calc(100% - 30px)}.hero h1{font-size:40px}.nearby-grid{grid-template-columns:minmax(0,1fr)}.nearby-card img{height:auto;aspect-ratio:16/9}.booking-facts div{grid-template-columns:minmax(76px,auto) minmax(0,1fr)}}

@@ -1,5 +1,4 @@
 const productCards = Array.from(document.querySelectorAll('.shop-product'));
-const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
 const quantities = new Map(productCards.map((card) => [card.dataset.productId, 0]));
 const cartCount = document.getElementById('cart-count');
 const cartItems = document.getElementById('cart-items');
@@ -13,18 +12,6 @@ const setCardQuantity = (card, value) => {
   const quantity = Math.max(1, Math.min(99, value));
   card.querySelector('[data-qty-value]').textContent = String(quantity);
 };
-
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    productCards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
-  });
-});
 
 productCards.forEach((card) => {
   card.querySelectorAll('[data-qty]').forEach((button) => {

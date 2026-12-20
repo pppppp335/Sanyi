@@ -1,12 +1,14 @@
 const EXTERNAL_LINKS = {
   map: 'https://www.google.com/maps/search/?api=1&query=%E5%8B%9D%E8%88%88%E8%BB%8A%E7%AB%99',
+  storeMap: 'https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E9%87%8C%E6%93%82%E8%8C%B6+%E8%8B%97%E6%A0%97%E4%B8%89%E7%BE%A9',
   shiliufen: 'https://16hakka.bss.design/',
   yuetai: 'https://centraltw.funcard.com.tw/product/info/EjQ1',
   hakkaMemory: 'https://cmsdb.culture.tw/object/9172D91C-5566-4035-946E-98468744CB67',
   hakkaHeritage: 'https://cloud.hakka.gov.tw/Details?p=86729&pid=290188',
   railbike: 'https://www.oml-railbike.com/pages/sightsee/store%20info.php?type=food&id=17',
   booking: '',
-  shop: ''
+  shop: '',
+  social: 'https://www.instagram.com/'
 };
 
 document.querySelectorAll('[data-external]').forEach((link) => {
