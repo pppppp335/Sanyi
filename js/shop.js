@@ -5,6 +5,8 @@ const cartCount = document.getElementById('cart-count');
 const cartItems = document.getElementById('cart-items');
 const cartTotal = document.getElementById('cart-total');
 const result = document.getElementById('order-result');
+const checkoutButton = document.getElementById('make-order-summary');
+const checkoutDialog = document.getElementById('checkout-dialog');
 
 const money = (amount) => `NT$ ${amount.toLocaleString('zh-TW')}`;
 const setCardQuantity = (card, value) => {
@@ -88,13 +90,31 @@ const updateQuantity = (id, value) => {
   result.textContent = '';
 };
 
-document.getElementById('make-order-summary').addEventListener('click', () => {
+checkoutButton.addEventListener('click', () => {
   const selected = productCards.filter((card) => (quantities.get(card.dataset.productId) || 0) > 0);
   if (!selected.length) {
     result.textContent = '購物車目前沒有商品，請先加入至少一項商品。';
     return;
   }
   const buyer = document.getElementById('buyer-name').value.trim();
+  const count = selected.reduce((sum, card) => sum + quantities.get(card.dataset.productId), 0);
   const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
-  result.textContent = `已完成結帳確認${buyer ? `，${buyer}` : ''}。共 ${selected.length} 項商品，商品小計 ${money(total)}。`;
+  const lines = selected.map((card) => {
+    const quantity = quantities.get(card.dataset.productId);
+    const line = document.createElement('li');
+    line.textContent = `${card.dataset.name} × ${quantity}｜${money(Number(card.dataset.price) * quantity)}`;
+    return line;
+  });
+  document.getElementById('checkout-lines').replaceChildren(...lines);
+  document.getElementById('checkout-count').textContent = `${count} 件`;
+  document.getElementById('checkout-total').textContent = money(total);
+  document.getElementById('checkout-buyer').textContent = buyer || '未填寫';
+  result.textContent = '已完成結帳確認。';
+  checkoutDialog.showModal();
 });
+
+document.getElementById('checkout-close').addEventListener('click', () => checkoutDialog.close());
+checkoutDialog.addEventListener('click', (event) => {
+  if (event.target === checkoutDialog) checkoutDialog.close();
+});
+checkoutDialog.addEventListener('close', () => checkoutButton.focus());
