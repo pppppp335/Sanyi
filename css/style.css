@@ -41,8 +41,6 @@ h1 span,h2 span{color:var(--green)}
 .hero-intro{max-width:490px;color:#606253;line-height:2}
 .hero-art{display:grid;min-height:350px;place-items:center}
 .hero-art img{display:block;width:min(100%,520px);max-height:440px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 16px 18px #4a39201a)}
-.hero-ribbon{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin:55px auto 0;color:#62634f;font-family:var(--serif);font-size:13px;letter-spacing:.08em}
-.hero-ribbon i{color:var(--rust);font-size:11px;font-style:normal}
 .section{padding:112px 0}
 .story-grid{display:grid;grid-template-columns:.65fr 1.5fr .7fr;gap:48px;align-items:start}
 .section-label{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:10px;letter-spacing:.16em}

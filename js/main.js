@@ -24,43 +24,13 @@ document.querySelectorAll('[data-external]').forEach((link) => {
   }
 });
 
-const flavorTabs = document.querySelectorAll('[data-flavor-tabs]');
-flavorTabs.forEach((tabGroup) => {
-  const tabs = Array.from(tabGroup.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-
-  const activateTab = (index, moveFocus = false) => {
-    tabs.forEach((tab, tabIndex) => {
-      const selected = tabIndex === index;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panels[tabIndex].hidden = !selected;
-    });
-    if (moveFocus) tabs[index].focus();
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(index));
-    tab.addEventListener('keydown', (event) => {
-      let nextIndex;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      activateTab(nextIndex, true);
-    });
-  });
-
-  tabGroup.querySelectorAll('.flavor-thumbnail').forEach((thumbnail) => {
-    thumbnail.addEventListener('click', () => {
-      const panel = thumbnail.closest('[role="tabpanel"]');
-      const mainImage = panel.querySelector('.flavor-image');
-      panel.querySelectorAll('.flavor-thumbnail').forEach((item) => item.setAttribute('aria-current', String(item === thumbnail)));
-      mainImage.src = thumbnail.dataset.image;
-      mainImage.alt = thumbnail.dataset.alt;
-    });
+document.querySelectorAll('.flavor-thumbnail').forEach((thumbnail) => {
+  thumbnail.addEventListener('click', () => {
+    const panel = thumbnail.closest('[role="tabpanel"]');
+    const mainImage = panel.querySelector('.flavor-image');
+    panel.querySelectorAll('.flavor-thumbnail').forEach((item) => item.setAttribute('aria-current', String(item === thumbnail)));
+    mainImage.src = thumbnail.dataset.image;
+    mainImage.alt = thumbnail.dataset.alt;
   });
 });
 
