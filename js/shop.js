@@ -25,7 +25,7 @@ productCards.forEach((card) => {
     const amount = Number(card.querySelector('[data-qty-value]').textContent) || 1;
     quantities.set(id, Math.min(99, (quantities.get(id) || 0) + amount));
     renderCart();
-    result.textContent = `已將「${card.dataset.name}」加入購物車。`;
+    result.textContent = `已加入購物車：「${card.dataset.name}」× ${amount}。`;
   });
 });
 

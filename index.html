@@ -85,22 +85,17 @@
     <section class="section flavors" id="observe" aria-labelledby="observe-title">
       <div class="container">
         <div class="section-heading centered"><p class="eyebrow">03 / FIND YOUR FLAVOR</p><h2 id="observe-title">風味慢慢選</h2><p>選一杯甜香，慢慢感受這一缽的滋味。</p></div>
-        <div class="flavor-tabs" data-flavor-tabs>
-          <div class="flavor-tab-list" role="tablist" aria-label="擂茶風味">
-            <button class="flavor-tab" id="tab-sweet" type="button" role="tab" aria-controls="panel-sweet" aria-selected="true" tabindex="0">甜口</button>
+        <div class="flavor-showcase">
+          <div class="flavor-copy"><p class="eyebrow">茶香與穀物慢慢相融</p><h3>一缽多層次的山城風味</h3><p>擂茶以茶葉、黑白芝麻、花生、南瓜子等二十多種穀物配料入缽慢磨，香氣溫潤飽滿。各地、家戶與店家材料及甜鹹比例不同，沒有全台統一配方。</p><p class="pairing"><strong>現場特調</strong>　冰鎮擂茶拿鐵／冰沙，以門市供應為準。</p></div>
+          <div class="flavor-gallery" aria-label="擂茶風味概念圖">
+            <figure class="flavor-card"><img class="flavor-image" src="images/flavor-sweet.png" alt="米黃色窗花背景中捧著一碗溫柔甜香擂茶" loading="lazy"><figcaption>柔和甜香</figcaption></figure>
+            <figure class="flavor-card"><img class="flavor-image" src="images/flavor-savory.png" alt="淡綠色窗花背景中捧著一碗穀物香氣飽滿的擂茶" loading="lazy"><figcaption>飽滿穀香</figcaption></figure>
+            <figure class="flavor-card"><img class="flavor-image" src="images/flavor-spicy.png" alt="淡粉紅窗花背景中捧著一碗帶有暖香想像的擂茶" loading="lazy"><figcaption>溫暖尾韻</figcaption></figure>
+            <figure class="flavor-card"><img class="flavor-image" src="images/high-angle-man-with-matcha-tea.jpg" alt="俯視手沖茶飲的情境照片，熱水注入茶碗中" loading="lazy"><figcaption>熱水沖泡情境</figcaption></figure>
+            <figure class="flavor-card"><img class="flavor-image" src="images/high-angle-tea-cups-herbs.jpg" alt="俯視兩杯茶飲與香草植材的共享茶飲情境照片" loading="lazy"><figcaption>雙杯共享時光</figcaption></figure>
+            <!-- 將其他風味照片放入此圖卡列即可擴充。 -->
           </div>
-          <section class="flavor-panel" id="panel-sweet" role="tabpanel" aria-labelledby="tab-sweet">
-            <div class="flavor-panel-image">
-              <img class="flavor-image" src="images/flavor-sweet.png" alt="米黃色窗花背景中捧著一碗甜香擂茶" loading="lazy">
-              <div class="flavor-thumbnails" aria-label="甜口照片">
-                <!-- 之後將其他甜口照片與縮圖按鈕加在此列。 -->
-                <button class="flavor-thumbnail" type="button" aria-label="顯示甜口照片 1" aria-current="true" data-image="images/flavor-sweet.png" data-alt="米黃色窗花背景中捧著一碗甜香擂茶"><img src="images/flavor-sweet.png" alt="" loading="lazy"></button>
-              </div>
-            </div>
-            <div><p class="eyebrow">甜香・溫柔・圓潤・好入口</p><h3>甜香，像午後的一杯暖茶</h3><p>芝麻、花生與穀物慢慢磨成細香，喝起來柔和順口。第一次嘗試，或想和孩子分享一杯時，可以從這個方向開始。</p><p class="pairing"><strong>適合情境</strong>　午後點心・親子初體驗</p></div>
-          </section>
         </div>
-        <p class="fine-print">甜口材料與甜度比例會因各地、家戶與店家而有所不同。現場單杯現磨特調（如冰鎮擂茶拿鐵／冰沙）依門市供應為準。</p>
       </div>
     </section>
 
@@ -108,11 +103,14 @@
       <div class="container">
         <div class="section-heading"><p class="eyebrow">04 / MAKE IT TOGETHER</p><h2 id="visit-title">來山里體驗</h2><p>一家人圍著陶缽，從認識食材到喝下自己磨的第一口。</p></div>
         <div class="visit-layout">
+          <div class="visit-story">
           <div class="process-list">
             <article class="process-step"><span>01</span><div><h3>認識複方食材</h3><p>摸摸看茶葉、黑白芝麻、花生、南瓜子等二十多種穀物配料。</p></div></article>
             <article class="process-step"><span>02</span><div><h3>入缽慢磨，磨出油香</h3><p>握好擂棍，一起研磨食材，感受香氣慢慢跑出來。</p></div></article>
             <article class="process-step"><span>03</span><div><h3>注水調茶</h3><p>依喜歡的濃淡加入熱水，調出這一家的擂茶風味。</p></div></article>
             <article class="process-step"><span>04</span><div><h3>搭配麻糬與茶點</h3><p>趁熱分享親手完成的擂茶，搭配客家麻糬與茶點。</p></div></article>
+          </div>
+          <figure class="experience-photo"><img src="images/experience-diy.png" alt="家人圍坐陶缽，親手研磨茶葉與穀物製作擂茶" loading="lazy"><figcaption>一起入缽慢磨，讓茶香和穀物香慢慢出來。</figcaption></figure>
           </div>
           <aside class="booking-card">
             <p class="eyebrow">A LITTLE FAMILY TIME</p><h3>慢慢磨，剛好一個上午</h3>
@@ -124,7 +122,7 @@
           <div><p class="eyebrow">BOOK YOUR EXPERIENCE</p><h3>預約單</h3><p>留下體驗日期與同行人數。</p></div>
           <div class="form-fields">
             <label>稱呼<input name="name" autocomplete="name" required maxlength="30" placeholder="怎麼稱呼你？"></label>
-            <label>體驗日期<input name="date" type="date" required></label>
+            <label>體驗日期<input name="date" type="date" required><output class="booking-date-preview" id="booking-date-preview" aria-live="polite">日期：尚未選擇</output></label>
             <label>參加人數<select name="guests" required><option value="">請選擇</option><option>2 人</option><option>3 人</option><option>4 人</option></select></label>
             <label>想選的時段<select name="time" required><option value="">請選擇</option><option>上午 10:00–11:30</option><option>下午 14:00–16:00</option></select></label>
             <label class="full-field">備註（選填）<textarea name="note" rows="3" maxlength="160" placeholder="例如同行有幼兒、需要留意的飲食事項"></textarea></label>
@@ -132,7 +130,7 @@
             <p class="form-result full-field" id="form-result" role="status" aria-live="polite"></p>
           </div>
         </form>
-        <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title"><div class="dialog-content"><h3 id="booking-dialog-title">已收到您的訂位</h3><div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>關閉</button><button class="button" type="button" data-dialog-close>確定</button></div></div></dialog>
+        <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title"><div class="dialog-content"><h3 id="booking-dialog-title">已收到您的訂位</h3><p class="booking-dialog-date">體驗日期：<span id="booking-dialog-date">尚未選擇</span></p><div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>關閉</button><button class="button" type="button" data-dialog-close>確定</button></div></div></dialog>
       </div>
     </section>
 
@@ -162,7 +160,6 @@
     <div class="container footer-main">
       <a class="brand footer-brand" href="#top" aria-label="山里・擂茶，回到首頁"><span class="brand-mark" aria-hidden="true">山</span><span class="brand-name">山里<span>・</span>擂茶</span></a>
       <p>在三義，慢慢擂一缽好味道。</p>
-      <a class="text-link" data-external="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">追蹤山里動態 ↗</a>
     </div>
     <div class="container footer-bottom"><span>© 2026 山里・擂茶</span><a href="#sources">資料來源</a><a href="#top">回到頁首 ↑</a></div>
   </footer>

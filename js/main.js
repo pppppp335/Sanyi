@@ -7,8 +7,7 @@ const EXTERNAL_LINKS = {
   hakkaHeritage: 'https://cloud.hakka.gov.tw/Details?p=86729&pid=290188',
   railbike: 'https://www.oml-railbike.com/pages/sightsee/store%20info.php?type=food&id=17',
   booking: '',
-  shop: '',
-  social: 'https://www.instagram.com/'
+  shop: ''
 };
 
 document.querySelectorAll('[data-external]').forEach((link) => {
@@ -24,16 +23,6 @@ document.querySelectorAll('[data-external]').forEach((link) => {
   }
 });
 
-document.querySelectorAll('.flavor-thumbnail').forEach((thumbnail) => {
-  thumbnail.addEventListener('click', () => {
-    const panel = thumbnail.closest('[role="tabpanel"]');
-    const mainImage = panel.querySelector('.flavor-image');
-    panel.querySelectorAll('.flavor-thumbnail').forEach((item) => item.setAttribute('aria-current', String(item === thumbnail)));
-    mainImage.src = thumbnail.dataset.image;
-    mainImage.alt = thumbnail.dataset.alt;
-  });
-});
-
 const form = document.getElementById('booking-form');
 if (form) {
   const result = document.getElementById('form-result');
@@ -41,8 +30,23 @@ if (form) {
   const bookingSubmit = document.getElementById('booking-submit');
   const dialog = document.getElementById('booking-dialog');
   const bookingDate = form.elements.date;
+  const datePreview = document.getElementById('booking-date-preview');
+  const dialogDate = document.getElementById('booking-dialog-date');
+  const formatBookingDate = (value) => {
+    if (!value) return '尚未選擇';
+    const date = value instanceof Date ? value : new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return '尚未選擇';
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
   const today = new Date();
-  bookingDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  bookingDate.min = formatBookingDate(today);
+  datePreview.textContent = `日期：${formatBookingDate(bookingDate.value)}`;
+  bookingDate.addEventListener('input', () => {
+    datePreview.textContent = `日期：${formatBookingDate(bookingDate.value)}`;
+  });
   let reservationText = '';
 
   form.addEventListener('submit', (event) => {
@@ -65,15 +69,17 @@ if (form) {
     }
 
     const note = String(data.get('note') || '').trim();
+    const formattedDate = formatBookingDate(date);
     reservationText = [
       '山里・擂茶｜預約資訊',
       `稱呼：${name}`,
-      `日期：${date}`,
+      `日期：${formattedDate}`,
       `人數：${guests}`,
       `時段：${time}`,
       `備註：${note || '無'}`
     ].join('\n');
     result.textContent = reservationText;
+    dialogDate.textContent = formattedDate;
     copyButton.disabled = false;
     dialog.showModal();
   });
