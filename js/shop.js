@@ -6,6 +6,14 @@ const cartTotal = document.getElementById('cart-total');
 const result = document.getElementById('order-result');
 const checkoutButton = document.getElementById('make-order-summary');
 const checkoutDialog = document.getElementById('checkout-dialog');
+const cartAddedDialog = document.getElementById('cart-added-dialog');
+const cartAddedName = document.getElementById('cart-added-name');
+const cartAddedQuantity = document.getElementById('cart-added-quantity');
+const cartAddedCount = document.getElementById('cart-added-count');
+const cartAddedContinue = document.getElementById('cart-added-continue');
+const cartAddedCheckout = document.getElementById('cart-added-checkout');
+let lastAddTrigger = null;
+let moveToCheckoutAfterClose = false;
 
 const money = (amount) => `NT$ ${amount.toLocaleString('zh-TW')}`;
 const setCardQuantity = (card, value) => {
@@ -20,12 +28,17 @@ productCards.forEach((card) => {
       setCardQuantity(card, current + (button.dataset.qty === 'plus' ? 1 : -1));
     });
   });
-  card.querySelector('.add-to-cart').addEventListener('click', () => {
+  card.querySelector('.add-to-cart').addEventListener('click', (event) => {
     const id = card.dataset.productId;
     const amount = Number(card.querySelector('[data-qty-value]').textContent) || 1;
+    lastAddTrigger = event.currentTarget;
     quantities.set(id, Math.min(99, (quantities.get(id) || 0) + amount));
     renderCart();
     result.textContent = `已加入購物車：「${card.dataset.name}」× ${amount}。`;
+    cartAddedName.textContent = card.dataset.name;
+    cartAddedQuantity.textContent = String(amount);
+    cartAddedCount.textContent = cartCount.textContent;
+    cartAddedDialog.showModal();
   });
 });
 
@@ -105,3 +118,21 @@ checkoutDialog.addEventListener('click', (event) => {
   if (event.target === checkoutDialog) checkoutDialog.close();
 });
 checkoutDialog.addEventListener('close', () => checkoutButton.focus());
+
+cartAddedContinue.addEventListener('click', () => cartAddedDialog.close());
+cartAddedCheckout.addEventListener('click', () => {
+  moveToCheckoutAfterClose = true;
+  cartAddedDialog.close();
+});
+cartAddedDialog.addEventListener('click', (event) => {
+  if (event.target === cartAddedDialog) cartAddedDialog.close();
+});
+cartAddedDialog.addEventListener('close', () => {
+  if (moveToCheckoutAfterClose) {
+    moveToCheckoutAfterClose = false;
+    document.getElementById('cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    checkoutButton.focus({ preventScroll: true });
+    return;
+  }
+  if (lastAddTrigger) lastAddTrigger.focus();
+});
