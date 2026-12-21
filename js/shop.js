@@ -51,6 +51,7 @@ const renderCart = () => {
   const count = selected.reduce((sum, card) => sum + quantities.get(card.dataset.productId), 0);
   const total = selected.reduce((sum, card) => sum + Number(card.dataset.price) * quantities.get(card.dataset.productId), 0);
   cartCount.textContent = String(count);
+  cartCount.closest('.cart-indicator').setAttribute('aria-label', `前往購物車，目前共 ${count} 件商品`);
   cartTotal.textContent = money(total);
   if (!selected.length) {
     cartItems.innerHTML = '<p class="cart-empty">購物車目前是空的，先挑一份喜歡的擂茶吧。</p>';
