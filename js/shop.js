@@ -7,6 +7,7 @@ const result = document.getElementById('order-result');
 const checkoutButton = document.getElementById('make-order-summary');
 const checkoutDialog = document.getElementById('checkout-dialog');
 const cartAddedDialog = document.getElementById('cart-added-dialog');
+const cartAddedImage = document.getElementById('cart-added-image');
 const cartAddedName = document.getElementById('cart-added-name');
 const cartAddedQuantity = document.getElementById('cart-added-quantity');
 const cartAddedCount = document.getElementById('cart-added-count');
@@ -36,6 +37,9 @@ productCards.forEach((card) => {
     renderCart();
     result.textContent = `已加入購物車：「${card.dataset.name}」× ${amount}。`;
     cartAddedName.textContent = card.dataset.name;
+    const productImage = card.querySelector('.shop-product-art img');
+    cartAddedImage.src = productImage.src;
+    cartAddedImage.alt = productImage.alt;
     cartAddedQuantity.textContent = String(amount);
     cartAddedCount.textContent = cartCount.textContent;
     cartAddedDialog.showModal();

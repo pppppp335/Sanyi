@@ -60,8 +60,9 @@ h1 span,h2 span{color:var(--green)}
 .flavor-showcase{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:32px;min-width:0;padding:30px;background:var(--paper);overflow-wrap:anywhere}
 .flavor-copy h3{margin:0 0 14px;font-family:var(--serif);font-size:25px}
 .flavor-copy p:not(.eyebrow){color:#68695e}
-.flavor-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.flavor-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
 .flavor-card{min-width:0;margin:0;overflow:hidden;background:#f1eee4}
+.flavor-card-light{padding:7px;border:1px solid var(--line);border-radius:6px;background:#f7f4ec}
 .flavor-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;background:#f7f4ec}
 .flavor-card figcaption{padding:10px 12px;color:var(--green-dark);font-size:12px;font-weight:700}
 .pairing{padding-top:10px;border-top:1px solid var(--line);font-size:13px}
@@ -222,6 +223,7 @@ h1 span,h2 span{color:var(--green)}
 .cart-dialog::backdrop{background:rgba(23,32,21,.68)}
 .cart-dialog-content{padding:28px}
 .cart-dialog-content h2{margin:0 0 16px;font-family:var(--serif);font-size:26px;text-align:center}
+.cart-added-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;margin:0 0 16px;background:var(--cream)}
 .cart-added-name{margin:0 0 18px;text-align:center;font-weight:600;overflow-wrap:anywhere}
 .cart-added-detail{display:flex;justify-content:space-between;gap:12px;margin:8px 0;font-size:14px}
 .cart-dialog .dialog-actions{justify-content:flex-start;flex-wrap:wrap;margin-top:22px}
